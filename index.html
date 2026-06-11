@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="CPM – CCTV Services Confirmation Portal. Secure, mobile-first verification system for manpower and services.">
+    <title>CPM – CCTV Services Confirmation Portal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <img src="logo.png" alt="Company Logo" class="app-header-logo">
+                <div class="logo-text">
+                    <span class="brand-name">CPM</span>
+                    <span class="portal-sub">CCTV Services Confirmation</span>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span id="header-status-dot" class="status-dot orange"></span>
+                <span id="header-status-text">Initializing GPS...</span>
+            </div>
+        </header>
+
+        <!-- Main Form -->
+        <form id="portal-form" class="portal-form" novalidate>
+            
+            <!-- Section 1: Project & Location Details -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-file-contract card-icon"></i>
+                    <h2>Project & Center Details</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="project-name">Project Name <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-briefcase field-icon"></i>
+                            <input type="text" id="project-name" name="projectName" placeholder="Enter Project Name" required>
+                        </div>
+                        <span class="error-message" id="error-project-name"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="center-code">Center Code <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-building-circle-check field-icon"></i>
+                            <input type="text" id="center-code" name="centerCode" placeholder="Enter Center Code" required>
+                        </div>
+                        <span class="error-message" id="error-center-code"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Services Confirmed -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-list-check card-icon"></i>
+                    <h2>Services Confirmed <span class="required">*</span></h2>
+                </div>
+                <div class="card-body">
+                    <p class="section-desc">Select all active services confirmed at this center:</p>
+                    <div class="services-grid">
+                        <label class="service-checkbox-card">
+                            <input type="checkbox" name="services" value="CCTV" class="service-checkbox">
+                            <span class="checkbox-custom">
+                                <i class="fa-solid fa-video service-icon"></i>
+                                <span class="service-label">CCTV</span>
+                                <span class="check-indicator"><i class="fa-solid fa-circle-check"></i></span>
+                                <div class="count-input-wrapper" onclick="event.stopPropagation();">
+                                    <span class="count-input-label">Qty:</span>
+                                    <input type="number" id="count-cctv" name="cctvCount" class="service-count-input" min="0" placeholder="0" value="0">
+                                </div>
+                            </span>
+                        </label>
+
+                        <label class="service-checkbox-card">
+                            <input type="checkbox" name="services" value="Monitor" class="service-checkbox">
+                            <span class="checkbox-custom">
+                                <i class="fa-solid fa-desktop service-icon"></i>
+                                <span class="service-label">Monitor</span>
+                                <span class="check-indicator"><i class="fa-solid fa-circle-check"></i></span>
+                                <div class="count-input-wrapper" onclick="event.stopPropagation();">
+                                    <span class="count-input-label">Qty:</span>
+                                    <input type="number" id="count-monitor" name="monitorCount" class="service-count-input" min="0" placeholder="0" value="0">
+                                </div>
+                            </span>
+                        </label>
+
+                        <label class="service-checkbox-card">
+                            <input type="checkbox" name="services" value="UPS" class="service-checkbox">
+                            <span class="checkbox-custom">
+                                <i class="fa-solid fa-car-battery service-icon"></i>
+                                <span class="service-label">UPS</span>
+                                <span class="check-indicator"><i class="fa-solid fa-circle-check"></i></span>
+                                <div class="count-input-wrapper" onclick="event.stopPropagation();">
+                                    <span class="count-input-label">Qty:</span>
+                                    <input type="number" id="count-ups" name="upsCount" class="service-count-input" min="0" placeholder="0" value="0">
+                                </div>
+                            </span>
+                        </label>
+
+                        <label class="service-checkbox-card">
+                            <input type="checkbox" name="services" value="Internet" class="service-checkbox">
+                            <span class="checkbox-custom">
+                                <i class="fa-solid fa-wifi service-icon"></i>
+                                <span class="service-label">Internet</span>
+                                <span class="check-indicator"><i class="fa-solid fa-circle-check"></i></span>
+                                <div class="count-input-wrapper" onclick="event.stopPropagation();">
+                                    <span class="count-input-label">Qty:</span>
+                                    <input type="number" id="count-internet" name="internetCount" class="service-count-input" min="0" placeholder="0" value="0">
+                                </div>
+                            </span>
+                        </label>
+                    </div>
+                    <span class="error-message" id="error-services"></span>
+                </div>
+            </div>
+
+            <!-- Section 3: Contact & Manpower Details -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-users card-icon"></i>
+                    <h2>Manpower & Contacts</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="manpower-name">Manpower Name <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user field-icon"></i>
+                            <input type="text" id="manpower-name" name="manpowerName" placeholder="Enter Manpower Name" required>
+                        </div>
+                        <span class="error-message" id="error-manpower-name"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="manpower-phone">Manpower Phone Number <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone field-icon"></i>
+                            <input type="tel" id="manpower-phone" name="manpowerPhone" placeholder="Enter 10-Digit Mobile" maxlength="10" required>
+                        </div>
+                        <span class="error-message" id="error-manpower-phone"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cs-name">Center Superintendent (CS) Name <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user-tie field-icon"></i>
+                            <input type="text" id="cs-name" name="csName" placeholder="Enter CS Name" required>
+                        </div>
+                        <span class="error-message" id="error-cs-name"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cs-phone">CS Phone Number <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone-volume field-icon"></i>
+                            <input type="tel" id="cs-phone" name="csPhone" placeholder="Enter 10-Digit Mobile" maxlength="10" required>
+                        </div>
+                        <span class="error-message" id="error-cs-phone"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="total-manpower">Total Manpower Count <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user-group field-icon"></i>
+                            <input type="number" id="total-manpower" name="totalManpower" placeholder="Enter Total Count" min="1" required>
+                        </div>
+                        <span class="error-message" id="error-total-manpower"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Live Geolocation & Verification -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-location-crosshairs card-icon"></i>
+                    <h2>GPS & Location Status</h2>
+                </div>
+                <div class="card-body">
+                    <div id="gps-status-panel" class="gps-status-panel pending">
+                        <div class="gps-header">
+                            <span class="gps-status-badge" id="gps-badge">
+                                <i id="gps-badge-icon" class="fa-solid fa-spinner fa-spin"></i> 
+                                <span id="gps-badge-text">Fetching Location</span>
+                            </span>
+                            <button type="button" id="refresh-gps-btn" class="refresh-gps-btn">
+                                <i class="fa-solid fa-arrows-rotate"></i>
+                            </button>
+                        </div>
+                        <div class="gps-coords">
+                            <div class="coord-item">
+                                <span class="coord-label">Latitude</span>
+                                <span class="coord-value" id="coord-lat">--</span>
+                            </div>
+                            <div class="coord-divider"></div>
+                            <div class="coord-item">
+                                <span class="coord-label">Longitude</span>
+                                <span class="coord-value" id="coord-lon">--</span>
+                            </div>
+                        </div>
+                        <div class="gps-address">
+                            <span class="address-label"><i class="fa-solid fa-map-pin"></i> Verified Address:</span>
+                            <p class="address-value" id="resolved-address">Detecting location coordinates. Please wait...</p>
+                        </div>
+                    </div>
+                    <span class="error-message" id="error-gps"></span>
+                </div>
+            </div>
+
+            <!-- Section 5: Real-time Watermarked Media Capture -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-camera card-icon"></i>
+                    <h2>Media Capture (Live Watermarked)</h2>
+                </div>
+                <div class="card-body camera-card-body">
+                    <!-- Camera Video Stream (placed off-screen to ensure continuous decoding in mobile browsers) -->
+                    <video id="camera-stream" autoplay playsinline muted style="position: absolute; top: -9999px; left: -9999px; width: 640px; height: 480px; opacity: 0.001; pointer-events: none;"></video>
+                    
+                    <!-- Canvas for Rendering Watermark Overlay -->
+                    <div class="camera-preview-container">
+                        <canvas id="camera-canvas"></canvas>
+                        
+                        <!-- Floating Camera Switch Button -->
+                        <button type="button" id="switch-camera-btn" class="floating-switch-btn" title="Switch Camera">
+                            <i class="fa-solid fa-camera-rotate"></i>
+                        </button>
+                        
+                        <!-- Video Recording Countdown Overlay -->
+                        <div id="recording-countdown" class="recording-countdown-overlay hidden">
+                            <div class="countdown-circle">
+                                <span id="countdown-number">5</span>
+                                <svg class="countdown-svg">
+                                    <circle r="28" cx="30" cy="30"></circle>
+                                </svg>
+                            </div>
+                            <span class="rec-label"><span class="rec-dot"></span> RECORDING</span>
+                        </div>
+                    </div>
+
+                    <!-- Camera Control Actions -->
+                    <div class="camera-actions">
+                        <button type="button" id="capture-photo-btn" class="media-btn photo-btn">
+                            <i class="fa-solid fa-image"></i> Capture Photo
+                        </button>
+                        <button type="button" id="capture-qc-photo-btn" class="media-btn qc-btn">
+                            <i class="fa-solid fa-camera-retro"></i> QC Photo Capture
+                        </button>
+                        <button type="button" id="record-video-btn" class="media-btn video-btn full-width-btn">
+                            <i class="fa-solid fa-circle-dot"></i> Record 5s Video
+                        </button>
+                    </div>
+
+                    <!-- Captured Media Previews -->
+                    <div class="media-previews-container">
+                        <!-- Photo Thumbnail -->
+                        <div class="media-thumb-box" id="photo-preview-box">
+                            <span class="box-label"><i class="fa-solid fa-circle-check text-success"></i> Photo Ready</span>
+                            <div class="thumb-wrapper">
+                                <img id="captured-photo-img" src="" alt="Captured Photo Preview">
+                                <button type="button" class="remove-media-btn" id="remove-photo-btn"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- QC Photo Thumbnail -->
+                        <div class="media-thumb-box" id="qc-photo-preview-box">
+                            <span class="box-label"><i class="fa-solid fa-circle-check text-success"></i> QC Photo Ready</span>
+                            <div class="thumb-wrapper">
+                                <img id="captured-qc-photo-img" src="" alt="Captured QC Photo Preview">
+                                <button type="button" class="remove-media-btn" id="remove-qc-photo-btn"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Video Thumbnail -->
+                        <div class="media-thumb-box" id="video-preview-box">
+                            <span class="box-label"><i class="fa-solid fa-circle-check text-success"></i> Video Ready</span>
+                            <div class="thumb-wrapper">
+                                <video id="captured-video-play" controls playsinline></video>
+                                <button type="button" class="remove-media-btn" id="remove-video-btn"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <span class="error-message" id="error-media"></span>
+                </div>
+            </div>
+
+            <!-- Submit Button Area -->
+            <div class="submit-container">
+                <button type="submit" id="submit-btn" class="submit-btn">
+                    <span class="btn-text">Confirm CCTV Deployment</span>
+                    <i class="fa-solid fa-paper-plane btn-icon"></i>
+                </button>
+            </div>
+        </form>
+
+        <!-- Main Footer Branding -->
+        <footer class="app-footer">
+            <p class="developed-by">Developed By Shivam Shrivas</p>
+            <p class="company-name">Innovatiview India Ltd.</p>
+        </footer>
+    </div>
+
+    <!-- UI Overlay for Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Spinner Modal -->
+        <div id="loading-modal" class="modal-card hidden">
+            <img src="logo.png" alt="Company Logo" class="modal-logo">
+            <div class="spinner-container">
+                <div class="spinner"></div>
+                <div class="spinner-glow"></div>
+            </div>
+            <h3 id="loading-title">Uploading Data...</h3>
+            <p id="loading-desc">Please do not close this window or lock your phone.</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="upload-progress-bar"></div>
+            </div>
+            
+            <!-- Modal Branding Footer -->
+            <div class="modal-footer-branding">
+                <p class="modal-developed-by">Developed By Shivam Shrivas</p>
+                <p class="modal-company-name">Innovatiview India Ltd.</p>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal-card hidden">
+            <img src="logo.png" alt="Company Logo" class="modal-logo">
+            <div class="success-icon-container">
+                <div class="success-icon-bg">
+                    <i class="fa-solid fa-check success-check-icon"></i>
+                </div>
+            </div>
+            <h3>Deployment Confirmed!</h3>
+            <p>Verification data has been securely saved and images/videos uploaded to Google Drive.</p>
+            <div class="success-details">
+                <div class="detail-row">
+                    <span class="detail-label">Center Code</span>
+                    <span class="detail-val" id="success-center-code">--</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Timestamp</span>
+                    <span class="detail-val" id="success-time">--</span>
+                </div>
+            </div>
+            <button type="button" id="success-close-btn" class="success-btn">Done</button>
+            
+            <!-- Modal Branding Footer -->
+            <div class="modal-footer-branding">
+                <p class="modal-developed-by">Developed By Shivam Shrivas</p>
+                <p class="modal-company-name">Innovatiview India Ltd.</p>
+            </div>
+        </div>
+
+        <!-- Error/Warning Modal -->
+        <div id="error-modal" class="modal-card error-card hidden">
+            <div class="error-icon-container">
+                <div class="error-icon-bg">
+                    <i class="fa-solid fa-triangle-exclamation error-exclamation-icon"></i>
+                </div>
+            </div>
+            <h3 id="error-modal-title">Submission Blocked</h3>
+            <p id="error-modal-desc">This center code was already submitted within the last 20 minutes.</p>
+            <button type="button" id="error-close-btn" class="error-btn-close">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
